@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ArtCraft-inspired theme variables (IDE dark theme) */
+@layer base {
+  :root {
+    /* Base HSL (shadcn compatibility) */
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 40% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 24.6 95% 53.1%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 24.6 95% 53.1%;
+    --radius: 0.5rem;
+
+    /* ArtCraft-style IDE theme */
+    --st-bg: #0a0a0f;
+    --st-panel: #12121a;
+    --st-panel-border: #2a2a36;
+    --st-modal: #15151f;
+    --st-controls: #1e1e28;
+    --st-fg: #ffffff;
+    --st-fg-rgb: 255 255 255;
+    --st-divider: #2e2e3a;
+  }
+
+  .theme-gray {
+    --st-bg: #0a0a0f;
+    --st-panel: #12121a;
+    --st-panel-border: #2a2a36;
+  }
+
+  .theme-black {
+    --st-bg: #050505;
+    --st-panel: #0a0a0a;
+    --st-panel-border: #1a1a1a;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Utility classes for IDE panels */
+.bg-ui-background { background: var(--st-bg); }
+.bg-ui-panel { background: var(--st-panel); }
+.border-ui-panel { border-color: var(--st-panel-border); }

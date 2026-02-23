@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "title": "Work Meteor Canvas",
+    "description": "The Infinite Canvas for AI Storytelling"
+  },
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "docs": "Docs",
+    "signIn": "Sign In",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "badge": "Now in Public Beta",
+    "headlinePre": "Work Meteor:",
+    "headlineHighlight": "The Infinite Canvas",
+    "headlinePost": "for AI Storytelling",
+    "subheadline": "Unleash your creativity on a boundless canvas. Weave narratives, build worlds, and let AI amplify your stories — all in one collaborative workspace.",
+    "ctaPrimary": "Start Creating",
+    "ctaSecondary": "View Demo",
+    "socialProof": "Trusted by {count} storytellers and world-builders"
+  },
+  "canvas": {
+    "windowTitle": "Work Meteor Canvas — Untitled Project",
+    "placeholder": "Your infinite canvas awaits..."
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "zh": "中文"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "description": "Sign in to your Work Meteor account",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Sign In",
+      "submitting": "Signing in...",
+      "google": "Continue with Google",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up",
+      "orContinue": "or continue with",
+      "errorTitle": "Sign in failed",
+      "errorGeneric": "An unexpected error occurred. Please try again."
+    },
+    "signup": {
+      "title": "Create Account",
+      "description": "Start your storytelling journey with Work Meteor",
+      "name": "Full Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "At least 6 characters",
+      "submit": "Create Account",
+      "submitting": "Creating account...",
+      "google": "Continue with Google",
+      "hasAccount": "Already have an account?",
+      "signInLink": "Sign in",
+      "orContinue": "or continue with",
+      "errorTitle": "Sign up failed",
+      "successTitle": "Account created",
+      "successMessage": "Check your email to confirm your account."
+    },
+    "navbar": {
+      "login": "Login",
+      "dashboard": "Dashboard",
+      "signOut": "Sign Out"
+    }
+  }
+}

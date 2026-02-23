@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cinematic 360° Gen Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "obsidian": "#050505",
+                        "charcoal": "#0F1012",
+                        "charcoal-light": "#1A1C20",
+                        "neon-yellow": "#E8F902",
+                        "neon-yellow-dim": "rgba(232, 249, 2, 0.15)",
+                        "neon-cyan": "#00f0ff",
+                        "neon-cyan-dim": "rgba(0, 240, 255, 0.15)",
+                        "glass": "rgba(15, 16, 18, 0.75)",
+                        "glass-border": "rgba(255, 255, 255, 0.08)"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    boxShadow: {
+                        "neon-dual": "0 0 15px rgba(232, 249, 2, 0.3), 0 0 30px rgba(0, 240, 255, 0.2)",
+                        "neon-yellow": "0 0 15px rgba(232, 249, 2, 0.4), 0 0 30px rgba(232, 249, 2, 0.1)",
+                        "neon-cyan": "0 0 15px rgba(0, 240, 255, 0.4), 0 0 30px rgba(0, 240, 255, 0.1)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.6)"
+                    },
+                    backgroundImage: {
+                        "gradient-dual": "linear-gradient(135deg, #E8F902 0%, #00f0ff 100%)",
+                        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+                        "grid-pattern": "linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)"
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --sphere-color: rgba(0, 240, 255, 0.2);
+            --gradient-start: #E8F902;
+            --gradient-end: #00f0ff;
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0F1012; }
+        ::-webkit-scrollbar-thumb { background: #2E333D; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3E4552; }.glass-panel {
+            background: rgba(15, 16, 18, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }.perspective-container {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }.wireframe-sphere {
+            transform-style: preserve-3d;
+            animation: slow-spin 30s linear infinite;
+        }
+        .sphere-ring {
+            border: 1px solid transparent;
+            border-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end)) 1;border-radius: 50%;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            margin: auto;
+            transform-style: preserve-3d;
+            opacity: 0.3;background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 1px;}
+        .sphere-ring:nth-child(1) { transform: rotateY(0deg); }
+        .sphere-ring:nth-child(2) { transform: rotateY(30deg); }
+        .sphere-ring:nth-child(3) { transform: rotateY(60deg); }
+        .sphere-ring:nth-child(4) { transform: rotateY(90deg); }
+        .sphere-ring:nth-child(5) { transform: rotateY(120deg); }
+        .sphere-ring:nth-child(6) { transform: rotateY(150deg); }
+        .sphere-ring:nth-child(7) { transform: rotateX(90deg); }@keyframes slow-spin {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+        .camera-orbit-arm {
+            transform-style: preserve-3d;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;transform: rotateY(-45deg) rotateX(-20deg);
+        }
+        .camera-3d-icon {
+            transform: translateZ(180px);transform-style: preserve-3d;
+        }
+        .laser-beam {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 180px;height: 2px;
+            background: linear-gradient(90deg, rgba(0,240,255,0) 0%, rgba(0,240,255,1) 50%, rgba(232, 249, 2, 0.8) 100%);
+            transform-origin: left center;
+            transform: rotateY(-90deg) translateX(-90px);box-shadow: 0 0 10px rgba(0,240,255,0.8);
+        }
+        .scanning-line {
+            background: linear-gradient(to bottom, transparent, #E8F902, #00f0ff, transparent);
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: -100%; }
+            100% { top: 200%; }
+        }
+        .orbit-control-input {
+            @apply bg-charcoal-light border border-white/10 rounded-lg px-4 py-3 flex items-center justify-between text-sm font-mono text-slate-300;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #E8F902, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }input[type=range].gradient-range::-webkit-slider-runnable-track {
+            background: #1A1C20;
+            border-radius: 9999px;
+            height: 0.25rem;
+        }
+    </style>
+</head>
+<body class="font-body bg-obsidian text-slate-300 h-screen flex flex-col overflow-hidden selection:bg-neon-yellow selection:text-black">
+<header class="flex items-center justify-between border-b border-white/5 bg-charcoal/80 backdrop-blur-md px-6 py-3 h-16 shrink-0 z-50">
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-3 group cursor-pointer">
+<div class="size-9 rounded-lg bg-gradient-to-br from-neon-yellow/20 to-neon-cyan/20 border border-neon-yellow/20 flex items-center justify-center shadow-neon-dual group-hover:shadow-neon-yellow/40 transition-shadow">
+<span class="material-symbols-outlined text-transparent bg-clip-text bg-gradient-to-br from-neon-yellow to-neon-cyan">videocam</span>
+</div>
+<div>
+<h1 class="text-lg font-display font-bold tracking-tight text-white leading-none">CINE<span class="text-gradient">GEN</span></h1>
+<span class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">Spatial Studio v2.5</span>
+</div>
+</div>
+<div class="h-8 w-px bg-white/10 mx-2"></div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 border border-white/5 hover:border-white/10 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-neon-yellow text-sm group-hover:text-neon-cyan transition-colors">folder_open</span>
+<span class="text-sm font-medium text-slate-200">Project: Neon Ronin</span>
+<span class="material-symbols-outlined text-slate-500 text-sm">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+<span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-gradient-to-r from-neon-yellow to-neon-cyan animate-pulse"></span> GPU ONLINE</span>
+<span class="opacity-50">|</span>
+<span>LATENCY: 12ms</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="size-9 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors text-slate-400 hover:text-white relative">
+<span class="absolute top-2 right-2.5 size-2 bg-gradient-to-br from-neon-yellow to-neon-cyan rounded-full border-2 border-charcoal"></span>
+<span class="material-symbols-outlined text-xl">notifications_none</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-white/5">
+<div class="size-9 rounded-full ring-2 ring-white/5 p-0.5 cursor-pointer hover:ring-neon-cyan/50 transition-all">
+<div class="w-full h-full rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApkEpM2swUj_9p2fgeF1lSZWH9Do5vzGuIwlx-UgQyTB2Rlq5ouGI2icdg1qmRHt7Jw1R9-prBfI0kI4SU3ec-82rIpH2E4iT56U_uPyDtQas4VUMVpPBRo2E48igDUu4UACUQ8MlJn42eqAHuEY9yWUsfCglZ3_CoqlSUnl1gsKAand_k_Veeh9LOjuJf8KiG3jTQOcVpep80Y2e393cs9MmC_Em35VikRTOSRDOHW-2qSg1iHwB25NI2qa-erZMYQLbZRicURkI');"></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden relative">
+<aside class="w-80 flex flex-col border-r border-white/5 bg-charcoal shrink-0 z-30">
+<div class="p-5 flex-1 overflow-y-auto">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xs font-bold text-slate-400 uppercase tracking-[0.15em] flex items-center gap-2">
+<span class="material-symbols-outlined text-base">psychology</span>
+                        Soul Consistency
+                    </h2>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-gradient-to-r from-neon-yellow/10 to-neon-cyan/10 text-transparent bg-clip-text bg-gradient-to-r from-neon-yellow to-neon-cyan border border-neon-yellow/20 shadow-[0_0_10px_rgba(0,240,255,0.1)]">V2 ACTIVE</span>
+</div>
+<div class="mb-8 relative group">
+<div class="flex justify-between items-end mb-2">
+<label class="text-xs font-medium text-slate-300">Anchor Reference</label>
+<span class="text-[10px] text-slate-500 font-mono">100% WEIGHT</span>
+</div>
+<div class="aspect-[3/4] rounded-xl relative overflow-hidden border border-neon-yellow/30 shadow-[0_0_20px_rgba(232,249,2,0.1)] group-hover:border-neon-cyan/60 transition-colors cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ1kmMtHRQ-gNs17vC-xEIiL1e8ApWNUbRnctAc2EfI07hGP8f9YhHe5_JecCWkuzI63SzEMlAYEh-OJqQIfAfbNvgQzD1ZEBqed3pAAZSgTgDH9JZnyONw_XgDqEUt_T7qNsWG537Z5OqSkor7q5exnS2wpw8AotlIIEbzG5gbNCMmahrdxcnifpgh3c6hVI4COC97h8YdtRn1DpTBVpbSjoB7CE99zecOM5JNnuMx5EqsnBVhuppk6_U-blRgOFlncDRZB4QjNs');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute inset-0 scanning-line opacity-30"></div>
+<div class="absolute bottom-3 left-3 right-3 flex justify-between items-center">
+<span class="text-xs font-bold text-white tracking-wide">Primary_Src.png</span>
+<span class="material-symbols-outlined text-black text-sm bg-gradient-to-r from-neon-yellow to-neon-cyan rounded-full p-1 backdrop-blur-sm">check</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<label class="text-xs font-medium text-slate-300 mb-3 block">Auxiliary Angles</label>
+<div class="grid grid-cols-2 gap-3">
+<div class="aspect-square rounded-lg bg-charcoal-light border border-white/5 relative overflow-hidden group cursor-pointer hover:border-white/20 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70 group-hover:opacity-100 transition-opacity" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvr-JOBNpvHpWenwgdAHkjnB6KFAD8-oTnNiHeuKzeQsK9bI2Y28rBly7jVQQmA27H-ely352CBQN6ClfHQ7wqkntUuDP_VoktPaRwPunhbWnpiYt8d0ep0GylK2WNBFKWOy9VKAvS5NS9DUd-sy4eW-HFkK0_7mwOtC4HSFlpitfiPREsvvw5guJTKC_PwWJ62FW010n6JAvE2_Q1GlrUacYh8Zr5L8mxFnBvPKXJVLtoHqi95aAgsMeZ5e-wuS9xH7xRVhnR-io');"></div>
+<div class="absolute top-1 right-1 bg-black/60 rounded p-0.5 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[10px] text-slate-300">edit</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg bg-charcoal-light border border-white/5 relative overflow-hidden group cursor-pointer hover:border-white/20 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70 group-hover:opacity-100 transition-opacity" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFKr_WoA-Cf2mV_k4CjDaTxtfzte1p9JgHOwaDx30sIJsBaDuVRmmLBm6RvKwh2hU4nLQieNkrJgrC-KnzzPK3lfWVmTdhe8Q2zTeBtjry6_LJaUABko4HO5953cbRLzmT-tn9iJF-GquzXoEVKhslyRe9JMj67T1HZiNaAVuPoISEMu2P0GA3dMsDpNbjvl--iQs-Xj_J5ahu41R02094vIXl4bhym1ia9UXh17RwXlslrfqDTNpErPpNNKiMkz-E67BH7nO16kk');"></div>
+</div>
+<div class="aspect-square rounded-lg bg-charcoal-light border border-white/5 relative overflow-hidden group cursor-pointer hover:border-white/20 transition-all">
+<div class="absolute inset-0 bg-cover bg-center opacity-70 group-hover:opacity-100 transition-opacity" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5n-m9qtqzZHLU0c344CP6W75hbJcRlZKkLbit1TBJbqFFl1gseCSPWATCuaQ1aZ-G71I4dHgmeKAz7R4k0x7cZTYqwVm03uIvdAMg9n64T5R5dWNBAJUbLjQcGAgkKkJ9EKPLdKB--wv3-U_JADdaDaSqya7IP_fBzR80SbYgMzXzwtkYWl9iKvN7M_63rQwsPI0OFf1BudNyGtOH2ywjXTX0M2amvAsdHMsud5jW9dagQlJEanxgtOehKp2Voj9GdtRxvD82kbQ');"></div>
+</div>
+<div class="aspect-square rounded-lg border border-dashed border-slate-700 flex flex-col items-center justify-center gap-1 hover:bg-white/5 hover:border-neon-cyan/50 transition-all cursor-pointer text-slate-500 hover:text-neon-cyan group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">add_a_photo</span>
+<span class="text-[9px]">ADD REF</span>
+</div>
+</div>
+</div>
+<div class="mt-4 p-4 rounded-xl bg-gradient-to-br from-charcoal-light to-transparent border border-white/5">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-slate-300">Feature Extraction</span>
+<span class="text-[10px] font-mono text-neon-cyan animate-pulse">PROCESSING</span>
+</div>
+<div class="h-1 w-full bg-black rounded-full overflow-hidden mb-2">
+<div class="h-full bg-gradient-to-r from-neon-yellow to-neon-cyan w-3/4 rounded-full relative overflow-hidden shadow-[0_0_10px_rgba(0,240,255,0.4)]">
+<div class="absolute inset-0 bg-white/30 animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] text-slate-500 font-mono">
+<span>Step 3/4</span>
+<span>75%</span>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-white/5 bg-charcoal-light/30">
+<button class="w-full py-2.5 rounded-lg border border-white/10 hover:border-neon-cyan/50 hover:bg-neon-cyan/5 text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-neon-yellow to-neon-cyan transition-all flex items-center justify-center gap-2 uppercase tracking-wide group">
+<span class="material-symbols-outlined text-sm text-neon-cyan group-hover:text-neon-yellow transition-colors">restart_alt</span>
+                    Reset Weights
+                </button>
+</div>
+</aside>
+<main class="flex-1 relative bg-obsidian overflow-hidden flex flex-col">
+<div class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"></div>
+<div class="flex-1 flex flex-col items-center justify-center relative z-10 pb-20">
+<div class="relative w-[500px] h-[500px] flex items-center justify-center perspective-container">
+<div class="absolute -top-16 left-0 right-0 text-center z-20">
+<h3 class="text-slate-400 text-sm font-medium tracking-wide">Hold and drag to change camera angle</h3>
+<div class="mt-2 text-neon-cyan/60">
+<span class="material-symbols-outlined text-xl animate-bounce text-neon-yellow">keyboard_arrow_up</span>
+</div>
+</div>
+<div class="absolute w-24 h-24 rounded-lg z-10 shadow-[0_0_30px_rgba(0,0,0,0.8)] overflow-hidden border border-white/20">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ1kmMtHRQ-gNs17vC-xEIiL1e8ApWNUbRnctAc2EfI07hGP8f9YhHe5_JecCWkuzI63SzEMlAYEh-OJqQIfAfbNvgQzD1ZEBqed3pAAZSgTgDH9JZnyONw_XgDqEUt_T7qNsWG537Z5OqSkor7q5exnS2wpw8AotlIIEbzG5gbNCMmahrdxcnifpgh3c6hVI4COC97h8YdtRn1DpTBVpbSjoB7CE99zecOM5JNnuMx5EqsnBVhuppk6_U-blRgOFlncDRZB4QjNs');"></div>
+</div>
+<div class="wireframe-sphere w-[360px] h-[360px] relative rounded-full">
+<div class="sphere-ring w-full h-full"></div>
+<div class="sphere-ring w-full h-full"></div>
+<div class="sphere-ring w-full h-full"></div>
+<div class="sphere-ring w-full h-full"></div>
+<div class="sphere-ring w-full h-full"></div>
+<div class="sphere-ring w-full h-full"></div>
+<div class="sphere-ring w-full h-full border-neon-cyan/40 border-[2px] !opacity-80"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="camera-orbit-arm">
+<div class="camera-3d-icon relative">
+<div class="absolute top-1/2 left-1/2 w-[180px] h-[2px] origin-left -translate-y-1/2 -rotate-180 bg-gradient-to-l from-neon-cyan via-neon-yellow to-transparent shadow-[0_0_8px_rgba(0,240,255,0.8)]"></div>
+<div class="bg-charcoal border border-neon-cyan/50 p-2 rounded-lg shadow-neon-dual relative -rotate-90">
+<span class="material-symbols-outlined text-transparent bg-clip-text bg-gradient-to-br from-neon-yellow to-neon-cyan text-2xl">videocam</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-between px-10 pointer-events-none">
+<span class="material-symbols-outlined text-slate-600">chevron_left</span>
+<span class="material-symbols-outlined text-slate-600">chevron_right</span>
+</div>
+<div class="absolute inset-0 flex flex-col items-center justify-between py-10 pointer-events-none">
+<div class="h-10"></div>
+<span class="material-symbols-outlined text-slate-600">expand_more</span>
+</div>
+<div class="absolute -bottom-4 flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 border border-slate-600 rounded bg-charcoal-light group-hover:border-neon-cyan flex items-center justify-center transition-colors">
+<div class="w-3 h-3 bg-gradient-to-br from-neon-yellow to-neon-cyan rounded-sm opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<span class="text-sm text-slate-400 group-hover:text-neon-cyan transition-colors">Generate from 12 best angles</span>
+</div>
+</div>
+<div class="w-[400px] mt-8 space-y-3 relative z-30">
+<div class="orbit-control-input group hover:border-neon-cyan/30 transition-colors relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-neon-yellow to-neon-cyan opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="text-slate-400 group-hover:text-white transition-colors">Rotation</span>
+<div class="flex items-center gap-2">
+<span class="text-gradient font-bold text-lg">45°</span>
+<div class="w-px h-4 bg-neon-yellow mx-1 animate-pulse"></div>
+</div>
+</div>
+<div class="orbit-control-input group hover:border-neon-cyan/30 transition-colors relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-neon-yellow to-neon-cyan opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="text-slate-400 group-hover:text-white transition-colors">Tilt</span>
+<span class="text-gradient font-bold text-lg">-30°</span>
+</div>
+<div class="orbit-control-input group hover:border-neon-cyan/30 transition-colors relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-neon-yellow to-neon-cyan opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="text-slate-400 group-hover:text-white transition-colors">Zoom</span>
+<span class="text-gradient font-bold text-lg">0</span>
+</div>
+<div class="absolute -right-16 top-1/2 -translate-y-1/2">
+<button class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-yellow to-neon-cyan flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer border border-white/20 group">
+<span class="material-symbols-outlined text-black font-bold text-xl group-hover:rotate-12 transition-transform">auto_awesome</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<aside class="w-80 flex flex-col border-l border-white/5 bg-charcoal shrink-0 z-30">
+<div class="flex-1 overflow-y-auto p-5 space-y-8">
+<div>
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-[0.15em] mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">settings_photo_camera</span>
+                        Spatial Control
+                    </h3>
+<div class="space-y-5">
+<div class="group">
+<div class="flex justify-between mb-2">
+<label class="text-xs font-medium text-slate-300">Yaw (Horizontal)</label>
+<span class="text-xs font-mono text-black font-bold bg-gradient-to-r from-neon-yellow to-neon-cyan px-1.5 rounded">45°</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute w-full h-1 bg-charcoal-light rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-gradient-to-r from-neon-yellow to-neon-cyan opacity-100 shadow-[0_0_10px_rgba(0,240,255,0.3)]"></div>
+</div>
+<input class="w-full h-1 bg-transparent appearance-none cursor-pointer [&amp;::-webkit-slider-thumb]:appearance-none [&amp;::-webkit-slider-thumb]:w-4 [&amp;::-webkit-slider-thumb]:h-4 [&amp;::-webkit-slider-thumb]:rounded-full [&amp;::-webkit-slider-thumb]:bg-neon-cyan [&amp;::-webkit-slider-thumb]:border-2 [&amp;::-webkit-slider-thumb]:border-charcoal [&amp;::-webkit-slider-thumb]:shadow-[0_0_10px_rgba(0,240,255,0.8)] relative z-10" max="180" min="-180" type="range" value="45"/>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between mb-2">
+<label class="text-xs font-medium text-slate-300">Pitch (Vertical)</label>
+<span class="text-xs font-mono text-black font-bold bg-gradient-to-r from-neon-yellow to-neon-cyan px-1.5 rounded">15°</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute w-full h-1 bg-charcoal-light rounded-full overflow-hidden">
+<div class="w-[60%] h-full bg-gradient-to-r from-neon-yellow to-neon-cyan opacity-80"></div>
+</div>
+<input class="w-full h-1 bg-transparent appearance-none cursor-pointer [&amp;::-webkit-slider-thumb]:appearance-none [&amp;::-webkit-slider-thumb]:w-4 [&amp;::-webkit-slider-thumb]:h-4 [&amp;::-webkit-slider-thumb]:rounded-full [&amp;::-webkit-slider-thumb]:bg-charcoal [&amp;::-webkit-slider-thumb]:border-2 [&amp;::-webkit-slider-thumb]:border-slate-500 [&amp;::-webkit-slider-thumb]:shadow-none relative z-10 hover:[&amp;::-webkit-slider-thumb]:border-neon-cyan hover:[&amp;::-webkit-slider-thumb]:bg-neon-cyan hover:[&amp;::-webkit-slider-thumb]:border-charcoal transition-all" max="90" min="-90" type="range" value="15"/>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between mb-2">
+<label class="text-xs font-medium text-slate-300">Subject Distance</label>
+<span class="text-xs font-mono text-slate-400 bg-white/5 px-1.5 rounded group-hover:text-neon-yellow transition-colors">2.5m</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute w-full h-1 bg-charcoal-light rounded-full overflow-hidden">
+<div class="w-[25%] h-full bg-gradient-to-r from-neon-yellow to-neon-cyan opacity-40"></div>
+</div>
+<input class="w-full h-1 bg-transparent appearance-none cursor-pointer [&amp;::-webkit-slider-thumb]:appearance-none [&amp;::-webkit-slider-thumb]:w-4 [&amp;::-webkit-slider-thumb]:h-4 [&amp;::-webkit-slider-thumb]:rounded-full [&amp;::-webkit-slider-thumb]:bg-charcoal [&amp;::-webkit-slider-thumb]:border-2 [&amp;::-webkit-slider-thumb]:border-slate-500 relative z-10 hover:[&amp;::-webkit-slider-thumb]:border-neon-yellow hover:[&amp;::-webkit-slider-thumb]:bg-neon-yellow" max="10" min="1" step="0.1" type="range" value="2.5"/>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full h-px bg-white/5"></div>
+<div>
+<div class="flex justify-between items-center mb-3">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-[0.15em]">Prompt</label>
+<button class="text-[10px] text-transparent bg-clip-text bg-gradient-to-r from-neon-yellow to-neon-cyan flex items-center gap-1 hover:brightness-125 transition-all">
+<span class="material-symbols-outlined text-xs text-neon-cyan">auto_fix_high</span>
+                            AI Enhance
+                        </button>
+</div>
+<div class="relative group">
+<textarea class="w-full bg-charcoal-light border border-white/10 rounded-lg p-3 text-sm text-slate-200 focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan placeholder-slate-600 transition-all font-mono leading-relaxed resize-none shadow-inner" rows="4">Cyberpunk samurai, neon armor details, rain-slicked Tokyo street background, cinematic lighting, 8k resolution, highly detailed mechanical parts</textarea>
+<div class="absolute bottom-2 right-2 text-[10px] text-slate-600 font-mono group-focus-within:text-neon-cyan">142/500</div>
+</div>
+</div>
+<div>
+<label class="text-xs font-bold text-slate-400 uppercase tracking-[0.15em] mb-3 block">Model Engine</label>
+<div class="grid grid-cols-1 gap-2">
+<label class="relative flex items-center p-3 rounded-lg border border-neon-cyan/40 bg-gradient-to-r from-neon-yellow/10 to-neon-cyan/10 cursor-pointer shadow-[0_0_10px_rgba(0,240,255,0.05)]">
+<input checked="" class="sr-only" name="model" type="radio"/>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-white">Soul V2 (Character)</span>
+<span class="bg-gradient-to-r from-neon-yellow to-neon-cyan text-[8px] font-bold px-1 rounded text-black">PRO</span>
+</div>
+<div class="text-[10px] text-slate-400 mt-0.5">Optimized for consistency</div>
+</div>
+<div class="w-4 h-4 rounded-full border border-neon-cyan flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-gradient-to-r from-neon-yellow to-neon-cyan"></div>
+</div>
+</label>
+<label class="relative flex items-center p-3 rounded-lg border border-white/5 bg-charcoal-light cursor-pointer hover:border-white/20 transition-all">
+<input class="sr-only" name="model" type="radio"/>
+<div class="flex-1">
+<span class="text-xs font-medium text-slate-300">Realism Engine v4</span>
+</div>
+<div class="w-4 h-4 rounded-full border border-slate-600"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="p-5 border-t border-white/5 bg-charcoal/90 backdrop-blur-sm relative z-40">
+<div class="flex items-center justify-between text-[10px] text-slate-500 mb-3 font-mono">
+<span>EST. TIME: <span class="text-slate-300">8.2s</span></span>
+<span>COST: <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-yellow to-neon-cyan font-bold">2 CREDITS</span></span>
+</div>
+<button class="w-full h-12 bg-gradient-to-r from-neon-yellow to-neon-cyan hover:brightness-110 text-black font-bold rounded-lg shadow-neon-dual transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 group relative overflow-hidden">
+<span class="absolute inset-0 bg-white/40 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></span>
+<span class="material-symbols-outlined group-hover:animate-spin">cyclone</span>
+<span class="tracking-wide text-sm">GENERATE 360° VIEW</span>
+</button>
+</div>
+</aside>
+</div>
+<div class="fixed bottom-0 left-80 right-80 h-32 pointer-events-none flex items-end justify-center pb-4 z-40">
+<div class="pointer-events-auto bg-charcoal/90 border border-white/10 rounded-2xl p-2 flex gap-3 backdrop-blur-xl shadow-2xl overflow-x-auto max-w-3xl">
+<div class="shrink-0 w-20 h-20 rounded-xl bg-neon-yellow/5 border border-neon-yellow/20 flex flex-col items-center justify-center gap-1 cursor-not-allowed">
+<span class="material-symbols-outlined text-neon-yellow animate-spin">refresh</span>
+<span class="text-[8px] text-neon-yellow font-mono">RENDERING</span>
+</div>
+<div class="shrink-0 w-20 h-20 rounded-xl bg-charcoal-light border border-white/10 overflow-hidden relative group cursor-pointer hover:ring-2 hover:ring-neon-cyan/60 transition-all">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBo6jQAC6TmPionWHVdw6rviK_YPq9W83J0AbjtRAyqOCJBo09TMbNwANnGc8VBL5Enei13Uu-KSHXaG1bJdXx2Oy9bG74r_Mjnw3oE30WjYLyRte1k0ukw3pqrn1o818YVAmx_QkQ3OUyp2zD4mRNVGmRiqiHYIFJbMy7i0JyjhiS5sjY90J1aWHKht3mBcrMrdAZisKlQt0GW9aCYdlLiicLchJk_Nud5agzZPckqCpMznfQEfwViNt00U-AgNjSY27rszETE01U');"></div>
+<div class="absolute bottom-0 left-0 right-0 bg-black/60 p-0.5 text-[8px] text-center text-white font-mono backdrop-blur-sm">0° FRONT</div>
+</div>
+<div class="shrink-0 w-20 h-20 rounded-xl bg-charcoal-light border border-white/10 overflow-hidden relative group cursor-pointer hover:ring-2 hover:ring-neon-cyan/60 transition-all">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPdCLXwBrQRes1VYi0BCPYc-2vvmSh6_SF_tgRagozaky5uD4dMz8Ty1gvTWgaL-aiSwVuuBurYB57s1HPjU1j9VsU2SfZ9t6GqV-Uy7UgM_ZnUDF_L03TgPOJ_Cp2-uWzvUAhSsvTRGwu01Tw0lKltgTfWgYhO9K34D2BpEJAVa5V7otEMGWd7hqVBgk5UQsL9gDUTXgxLEYMFqNc3ecJN6S76NVA70zL6CRFlPuvbE1ypaEo5Y6D4MGhxOxvF7w5WxR-6pOS_Pw');"></div>
+<div class="absolute bottom-0 left-0 right-0 bg-black/60 p-0.5 text-[8px] text-center text-white font-mono backdrop-blur-sm">45° ISO</div>
+</div>
+<div class="shrink-0 w-20 h-20 rounded-xl bg-charcoal-light border border-white/10 overflow-hidden relative group cursor-pointer hover:ring-2 hover:ring-neon-cyan/60 transition-all">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsosPllhGgGYCPANbiIb8WnLQLtlGzqr7HB1sABClhlsu4_mdjr2zaJNAjDmDA36xHhHUUg2R2Gfzl-ZMFRDI6nhJXGu8HGG1FhR-Q4lsAGZsU0fNhzN3uZZ_plW6JAWyJyvqwMcgRQHFb0Ul830P4v6X1l-DLa-ahn_rdyLdehVNqWhemVgY8nUt82LU7IvBgTSW-4g4COVqaT6PVAo5802V5zFjPaMaxqr5BoA8HHwzGLU8vYj_h8mDwRL0afeLuGkdJqCdaBro');"></div>
+<div class="absolute bottom-0 left-0 right-0 bg-black/60 p-0.5 text-[8px] text-center text-white font-mono backdrop-blur-sm">90° SIDE</div>
+</div>
+<div class="shrink-0 w-8 flex items-center justify-center">
+<button class="w-8 h-8 rounded-full bg-white/5 hover:bg-gradient-to-r hover:from-neon-yellow hover:to-neon-cyan flex items-center justify-center text-slate-400 hover:text-black transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
